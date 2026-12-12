@@ -5,7 +5,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
-import net.minecraft.util.Mth;
 import work.lclpnet.kibu.translate.Translations;
 import work.lclpnet.serverapi.msg.MCMessage;
 
@@ -72,9 +71,9 @@ public class FabricMCMessageImpl {
         MCMessage.MessageColor color = messageStyle.getColor();
         if (color != null) {
             int rgb = 0x000000;
-            rgb |= Mth.clamp(color.red, 0, 255) << 16;
-            rgb |= Mth.clamp(color.green, 0, 255) << 8;
-            rgb |= Mth.clamp(color.blue, 0, 255);
+            rgb |= Math.clamp(color.red, 0, 255) << 16;
+            rgb |= Math.clamp(color.green, 0, 255) << 8;
+            rgb |= Math.clamp(color.blue, 0, 255);
 
             style = style.withColor(TextColor.fromRgb(rgb));
         }

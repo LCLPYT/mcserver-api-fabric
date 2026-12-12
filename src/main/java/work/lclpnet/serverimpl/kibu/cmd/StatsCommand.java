@@ -1,11 +1,12 @@
 package work.lclpnet.serverimpl.kibu.cmd;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.chat.Component;
@@ -43,8 +44,8 @@ public class StatsCommand extends PlatformCommand<Boolean> implements StatsComma
     private LiteralArgumentBuilder<CommandSourceStack> command() {
         return Commands.literal(getName())
                 .executes(this::showOwnStats)
-                .then(Commands.argument("player", StringArgumentType.word())
-                        .suggests(PlayerNameSuggestionProvider.getInstance())
+                .then(Commands.argument("player", StringArgument.word())
+                        .suggests(SuggestionProviders.serverOnly(PlayerNameSuggestionProvider.getInstance()))
                         .executes(this::showStats));
     }
 
@@ -59,7 +60,7 @@ public class StatsCommand extends PlatformCommand<Boolean> implements StatsComma
     private int showStats(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
 
-        String target = StringArgumentType.getString(ctx, "player");
+        String target = StringArgument.getString(ctx, "player");
 
         execute(player.getUUID().toString(), new Object[]{ target });
 

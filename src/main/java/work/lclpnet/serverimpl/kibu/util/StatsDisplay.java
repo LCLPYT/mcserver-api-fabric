@@ -60,7 +60,7 @@ public class StatsDisplay {
 
         ItemStack border = new ItemStack(Items.STAINED_GLASS_PANE.pick(DyeColor.BLACK));
         border.set(DataComponents.CUSTOM_NAME, Component.empty());
-        border.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(true, ReferenceSortedSets.emptySet()));
+        border.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(true, true, ReferenceSortedSets.emptySet()));
 
         for (int i = 0; i < 9; i++) {
             inv.setItem(i, border);

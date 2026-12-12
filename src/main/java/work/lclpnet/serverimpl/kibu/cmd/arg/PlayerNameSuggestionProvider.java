@@ -1,24 +1,21 @@
 package work.lclpnet.serverimpl.kibu.cmd.arg;
 
 import com.mojang.brigadier.context.CommandContext;
-import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.commands.CommandSourceStack;
 
 import java.util.concurrent.CompletableFuture;
 
-public class PlayerNameSuggestionProvider implements SuggestionProvider<CommandSourceStack> {
+public class PlayerNameSuggestionProvider implements ServerOnlyCustomSuggestion {
 
     protected PlayerNameSuggestionProvider() {}
 
     @Override
-    public CompletableFuture<Suggestions> getSuggestions(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder) {
-        MinecraftServer server = context.getSource().getServer();
-
-        SharedSuggestionProvider.suggest(server.getPlayerList().getPlayerNamesArray(), builder);
+    public CompletableFuture<Suggestions> generate(MinecraftServer server, CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder) {
+        SuggestionContext.suggest(server.getPlayerList().getPlayerNamesArray(), builder);
 
         return builder.buildFuture();
     }

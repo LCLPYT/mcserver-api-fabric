@@ -1,10 +1,11 @@
 package work.lclpnet.serverimpl.kibu.cmd;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
 import work.lclpnet.kibu.cmd.type.CommandRegistrar;
@@ -34,8 +35,8 @@ public class LanguageCommand extends PlatformCommand<Boolean> implements Languag
 
         return Commands.literal(name)
                 .executes(this::getLanguage)
-                .then(Commands.argument("language", StringArgumentType.word())
-                        .suggests(new LanguageSuggestionProvider(cache))
+                .then(Commands.argument("language", StringArgument.word())
+                        .suggests(SuggestionProviders.serverOnly(new LanguageSuggestionProvider(cache)))
                         .executes(this::setLanguage));
     }
 
@@ -50,7 +51,7 @@ public class LanguageCommand extends PlatformCommand<Boolean> implements Languag
     private int setLanguage(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
 
-        String language = StringArgumentType.getString(ctx, "language");
+        String language = StringArgument.getString(ctx, "language");
 
         execute(player.getUUID().toString(), new Object[]{ language });
 
